@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ogVqvOIviuX2AHMZKjaiTCciHJhmuJeYPGhv3R40EdY='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QCxiZernf59iD62zto4s4NSupN8qnqTyHV2uu7vOzTU='; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Acceso</title>
   <style>
     * { box-sizing: border-box; }
@@ -40,6 +40,10 @@
 .journey-letter{touch-action:pan-y}.letter-swipe-cue{display:flex;align-items:center;gap:.35rem;width:62px;margin:3rem auto 0;color:#e5ceb0;opacity:.8}.letter-swipe-cue span{font:30px/1 Georgia,serif}.letter-swipe-cue i{height:1px;flex:1;background:#e5ceb088}.mystery-glass{position:relative}.mystery-mark{position:relative;z-index:1}.season-particles{position:absolute;inset:7%;overflow:hidden;border-radius:50%;pointer-events:none}.season-particles i{position:absolute;width:7px;height:7px;opacity:.72;animation:season-drift 7s ease-in-out infinite alternate}.season-particles i:nth-child(1){left:20%;top:22%;animation-delay:-1s}.season-particles i:nth-child(2){left:70%;top:16%;animation-delay:-4s}.season-particles i:nth-child(3){left:34%;top:65%;animation-delay:-2s}.season-particles i:nth-child(4){left:75%;top:62%;animation-delay:-5s}.season-particles i:nth-child(5){left:51%;top:31%;animation-delay:-3s}.season-particles i:nth-child(6){left:17%;top:48%;animation-delay:-6s}.mystery-0 .season-particles i{background:#ffd6e4;border-radius:80% 12% 80% 12%;box-shadow:0 0 6px #ffd6e477}.mystery-1 .season-particles i{width:5px;height:5px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 9px 3px #ffcf7477;animation-direction:alternate-reverse}.mystery-2 .season-particles i{background:#edb27e;border-radius:80% 8% 80% 8%;box-shadow:0 0 5px #edb27e55}.mystery-3 .season-particles i{width:5px;height:5px;border-radius:50%;background:#f4faff;box-shadow:0 0 6px #e1f4ffbb}@keyframes season-drift{from{transform:translate(-3px,-6px) rotate(-18deg)}to{transform:translate(5px,9px) rotate(28deg)}}@media(prefers-reduced-motion:reduce){.season-particles i{animation:none}}
 .journey-lab-left{display:flex;align-items:center;gap:12px}.journey-lab-bar label{margin-left:auto}.journey-home{touch-action:pan-y}.journey-image-next{opacity:0;will-change:transform,opacity}.swipe-indicator{position:absolute;bottom:7%;left:50%;width:58px;height:24px;transform:translateX(-50%);display:flex;align-items:center;color:#f0dcc0;opacity:.8}.swipe-indicator span{position:absolute;left:7px;right:7px;height:1px;background:#e8d1b477}.swipe-indicator i{position:absolute;left:0;font:normal 30px/1 Georgia;animation:journey-swipe 1.8s ease-in-out infinite}@keyframes journey-swipe{0%,100%{transform:translateX(38px);opacity:.25}50%{transform:translateX(3px);opacity:1}}@media(prefers-reduced-motion:reduce){.swipe-indicator i{animation:none;transform:translateX(3px)}}
 
+/* Available surprises glow continuously; future ones breathe softly. */
+.sphere-light{position:absolute;inset:3%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 45% 45%,#ffdfae99,transparent 68%);animation:sphere-heartbeat 4.2s ease-in-out infinite}.mystery[aria-disabled="false"] .sphere-light{background:radial-gradient(circle at 45% 45%,#fff0bfbb,transparent 70%);animation:sphere-awake 3s ease-in-out infinite}.season-particles{z-index:1}.mystery-mark{z-index:2}@keyframes sphere-heartbeat{0%,35%,100%{opacity:.12;transform:scale(.96)}10%,22%{opacity:.34;transform:scale(1)}16%{opacity:.18}}@keyframes sphere-awake{0%,100%{opacity:.38;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){.sphere-light,.mystery[aria-disabled="false"] .sphere-light{animation:none!important;opacity:.2}.mystery[aria-disabled="false"] .sphere-light{opacity:.7}}
+.journey-film[data-scene="6"] .journey-line{font-size:clamp(2.5rem,8vw,5.5rem)}
+
 #opened{max-width:none;margin:0;padding:0;font-family:Georgia,'Times New Roman',serif} #lock{position:absolute;z-index:30;top:0;left:0;height:42px;min-height:42px;background:transparent;border:0;color:#eee;font:10px system-ui;padding:0 14px}.journey-lab-bar{justify-content:flex-end}
 #lock{position:fixed;left:auto;right:0;opacity:0;font-size:16px;transition:opacity .3s}#opened.show-lock #lock,#lock:hover,#lock:focus-visible{opacity:.75}.journey-film{height:100dvh}.journey-home,.journey-letter{min-height:100dvh}@media(prefers-reduced-motion:reduce){#lock{transition:none}}</style>
 </head>
@@ -55,7 +59,7 @@
     <section id="opened" hidden><button id="lock" type="button" aria-label="Cerrar y bloquear">&#128274;</button><div id="content"></div></section>
   </main>
   <script>function startJourney(data,content){
-    if(data.version!==1||!Array.isArray(data.scenes)||data.scenes.length!==11||!Array.isArray(data.text)||data.text.length!==5||!Array.isArray(data.letter)||data.letter.length!==6||data.scenes.some(s=>typeof s.line!=='string'||typeof s.img!=='string')||data.text.some(t=>typeof t!=='string')||data.letter.some(t=>typeof t!=='string'))throw Error('Invalid preview');
+    if(data.version!==1||!Array.isArray(data.scenes)||data.scenes.length!==11||!Array.isArray(data.text)||data.text.length!==5||!Array.isArray(data.letter)||data.letter.length<1||data.letter.length>20||data.scenes.some(s=>typeof s.line!=='string'||typeof s.img!=='string')||data.text.some(t=>typeof t!=='string')||data.letter.some(t=>typeof t!=='string'||t.length>5000))throw Error('Invalid preview');
     content.innerHTML="<div id=\"experience\"></div>";
     if(!Array.isArray(data.photos)||data.photos.length!==7||data.photos.some(p=>typeof p!=='string'||p.length>5592410||!/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(p)))throw Error('Invalid photos');const photoSlots=[1,2,3,4,6,7,10];const photoForScene=index=>{const i=photoSlots.indexOf(index);return i<0?'':'data:image/jpeg;base64,'+data.photos[i]};
     const main=content.querySelector('#experience'),text=data.text,journeyScenes=data.scenes,journeyLetter=data.letter;
@@ -70,7 +74,7 @@ function globe({fixedSeason=null,onBack=null}={}){
   note.querySelector('p').textContent=text[0];
   let season=fixedSeason??0,start=null,suppressClick=false;
   world.dataset.season=String(season);label.textContent=seasons[season];dots.forEach((dot,index)=>dot.classList.toggle('active',index===season));
-  if(onBack){const back=document.createElement('button');back.className='globe-return';back.textContent='← Volver';back.addEventListener('click',onBack);world.prepend(back);main.querySelector('.globe-hint').textContent='Toca o desliza la esfera';main.querySelector('.globe-dots').hidden=true;btn.setAttribute('aria-label','Toca o desliza para descubrir un recuerdo; usa las flechas si utilizas teclado')}
+  if(onBack){main.querySelector('.globe-heading span').textContent=`SORPRESA ${[4,1,2,3][fixedSeason]}`;const back=document.createElement('button');back.className='globe-return';back.textContent='← Volver';back.addEventListener('click',onBack);world.prepend(back);main.querySelector('.globe-hint').textContent='Toca/desliza la esfera';main.querySelector('.globe-dots').hidden=true;btn.setAttribute('aria-label','Toca o desliza para descubrir un recuerdo; usa las flechas si utilizas teclado')}
   function change(delta){if(fixedSeason!==null){world.classList.add('awake');note.hidden=false;return}season=(season+delta+seasons.length)%seasons.length;world.dataset.season=String(season);label.textContent=seasons[season];dots.forEach((dot,index)=>dot.classList.toggle('active',index===season))}
   btn.addEventListener('pointerdown',event=>{start={x:event.clientX,y:event.clientY,id:event.pointerId}});
   btn.addEventListener('pointerup',event=>{if(!start||start.id!==event.pointerId)return;const dx=event.clientX-start.x,dy=event.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressClick=true;change(dx<0?1:-1);setTimeout(()=>{suppressClick=false},0)}});
@@ -82,10 +86,10 @@ function globe({fixedSeason=null,onBack=null}={}){
 function journey(){
   const story=journeyScenes;
   const releases=[
-    {date:'2027-03-25',display:'25 de marzo',season:1},
-    {date:'2027-06-25',display:'25 de junio',season:2},
-    {date:'2027-09-25',display:'25 de septiembre',season:3},
-    {date:'2027-12-25',display:'25 de diciembre',season:0}
+    {date:'2027-03-25',display:'Marzo, 25',season:1},
+    {date:'2027-06-25',display:'Junio, 25',season:2},
+    {date:'2027-09-25',display:'Septiembre, 25',season:3},
+    {date:'2027-12-25',display:'Diciembre, 25',season:0}
   ];
   const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index=0;
@@ -95,7 +99,7 @@ function journey(){
   }
   function showHome(animate=false){
     const date=today();
-    main.innerHTML=`<section class="journey-home" tabindex="0" aria-label="Cuatro sorpresas. Desliza hacia la derecha o usa la flecha izquierda para volver a la historia."><div class="journey-home-heading"><small>2027: UN AÑITO MAIS</small><h1>Lo que aún<br><em>nos espera.</em></h1></div><div class="journey-orbits">${releases.map((r,i)=>{const ready=date>=r.date;return `<button class="mystery mystery-${i}" data-orb="${i}" aria-disabled="${!ready}" aria-label="${ready?'Abrir':'Disponible el'} ${r.display}"><span class="mystery-glass"><span class="season-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="mystery-mark">?</span></span><span class="mystery-date">${r.display}</span>${ready?'<span class="mystery-state">Disponible</span>':''}</button>`}).join('')}</div><p class="journey-status" role="status" aria-live="polite"></p></section>`;
+    main.innerHTML=`<section class="journey-home" tabindex="0" aria-label="Cuatro sorpresas. Desliza hacia la derecha o usa la flecha izquierda para volver a la historia."><div class="journey-home-heading"><small>2027: UN AÑITO MAIS</small><h1>Lo que aún<br><em>nos espera.</em></h1></div><div class="journey-orbits">${releases.map((r,i)=>{const ready=date>=r.date;return `<button class="mystery mystery-${i}" data-orb="${i}" aria-disabled="${!ready}" aria-label="${ready?'Abrir':'Disponible el'} ${r.display}"><span class="mystery-glass"><span class="sphere-light" aria-hidden="true"></span><span class="season-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="mystery-mark">?</span></span><span class="mystery-date">${r.display}</span>${ready?'<span class="mystery-state">Disponible</span>':''}</button>`}).join('')}</div><p class="journey-status" role="status" aria-live="polite"></p></section>`;
     const root=main.querySelector('.journey-home');
     if(animate===true) entrance(root,1);
     let start=null,suppressClick=false;
@@ -110,7 +114,7 @@ function journey(){
     root.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();index=story.length-1;intro(true);main.querySelector('.journey-film').focus()}});
     root.querySelectorAll('[data-orb]').forEach(button=>button.addEventListener('click',()=>{
       const release=releases[Number(button.dataset.orb)];
-      if((today())<release.date){root.querySelector('.journey-status').textContent=`Un momento por descubrir · ${release.display}`;return}
+      if((today())<release.date){root.querySelector('.journey-status').textContent=`Sorpresa, en proceso para · ${release.display}`;return}
       globe({fixedSeason:release.season,onBack:showHome});
     }));
   }
